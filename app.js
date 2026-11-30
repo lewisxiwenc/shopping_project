@@ -248,11 +248,11 @@ if (formbtn) {
 
     if (!discountactive && valid) {
       discountactive = true;
-      if (notif) notif.textContent = `Discount code applied!`;
+      notif.textContent = `Discount code applied!`;
     } else if (!discountactive && !valid) {
-      if (notif) notif.textContent = "Invalid code!";
+      notif.textContent = "Invalid code!";
     } else {
-      if (notif) notif.textContent = `Code "${enteredcode}" already active.`;
+      notif.textContent = `Code "${enteredcode}" already active.`;
     }
     updatetotal();
   });
