@@ -140,17 +140,17 @@ const catalog = [
 ];
 
 const container = document.querySelector(".container");
-const cart_container = document.querySelector(".cartbox");
-const totalcount = document.querySelector("#money");
-const formbtn = document.querySelector(".formbutton");
+const cartContainer = document.querySelector(".cartbox");
+const totalCount = document.querySelector("#money");
+const formButton = document.querySelector(".formbutton");
 
 const codes = ["ilovepcs", "4060isbad", "thisisapcpartshop"];
-const DISCOUNT_MULTIPLIER = 0.75;
+const discountPercentage = 0.75;
 
 let cartTable = [];
-let discountactive = false;
+let discountActive = false;
 
-function AddToCart(cart, item) {
+function addToCart(cart, item) {
   const targetItem = catalog.find((i) => i.name === item);
   if (!targetItem) return "Item not found.";
 
@@ -161,11 +161,11 @@ function AddToCart(cart, item) {
     cart.push({ ...targetItem, quantity: 1 });
   }
 
-  updatecart();
+  updateCart();
   return cart;
 }
 
-function RemoveFromCart(cart, item) {
+function removeFromCart(cart, item) {
   const index = cart.findIndex((cartItem) => cartItem.name === item);
   if (index === -1) return "Item not found.";
 
@@ -175,13 +175,13 @@ function RemoveFromCart(cart, item) {
     cart.splice(index, 1);
   }
 
-  updatecart();
+  updateCart();
   return cart;
 }
 
-function updatetotal() {
+function updateTotal() {
   if (cartTable.length === 0) {
-    totalcount.textContent = "Total: $0";
+    totalCount.textContent = "Total: $0";
     return;
   }
 
@@ -191,22 +191,22 @@ function updatetotal() {
     subtotal += item.price * item.quantity;
   });
 
-  let finalamount;
-  if (discountactive) {
-    finalamount = subtotal * DISCOUNT_MULTIPLIER;
+  let finalAmount;
+  if (discountActive) {
+    finalAmount = subtotal * discountPercentage;
   } else {
-    finalamount = subtotal;
+    finalAmount = subtotal;
   }
 
-  const rounded = Math.round(finalamount * 100) / 100;
-  totalcount.textContent = `Total: $${rounded}`;
+  const rounded = Math.round(finalAmount * 100) / 100;
+  totalCount.textContent = `Total: $${rounded}`;
 }
 
-function updatecart() {
-  cart_container.innerHTML = "";
+function updateCart() {
+  cartContainer.innerHTML = "";
 
   cartTable.forEach((item) => {
-    cart_container.insertAdjacentHTML(
+    cartContainer.insertAdjacentHTML(
       "beforeend",
       `
         <div class="cart_item">
@@ -216,52 +216,52 @@ function updatecart() {
     );
   });
 
-  r_btn_functions();
-  updatetotal();
+  setupRemoveButtonListeners();
+  updateTotal();
 }
 
-function btn_functions() {
-  const btns = document.querySelectorAll(".add_to_cart");
-  btns.forEach((btn) => {
+function setupAddButtonListeners() {
+  const addButtons = document.querySelectorAll(".add_to_cart");
+  addButtons.forEach((btn) => {
     btn.addEventListener("click", function () {
-      AddToCart(cartTable, btn.dataset.item);
+      addToCart(cartTable, btn.dataset.item);
     });
   });
 }
 
-function r_btn_functions() {
-  const r_btns = document.querySelectorAll(".remove_item");
-  r_btns.forEach((btn) => {
+function setupRemoveButtonListeners() {
+  const removeButtons = document.querySelectorAll(".remove_item");
+  removeButtons.forEach((btn) => {
     btn.addEventListener("click", function () {
-      RemoveFromCart(cartTable, btn.dataset.item);
+      removeFromCart(cartTable, btn.dataset.item);
     });
   });
 }
 
-if (formbtn) {
-  const notif = document.querySelector(".notif");
+if (formButton) {
+  const notification = document.querySelector(".notif");
 
-  formbtn.addEventListener("click", function () {
+  formButton.addEventListener("click", function () {
     const input = document.querySelector("#coupon");
-    const enteredcode = input.value;
-    const valid = codes.includes(enteredcode);
+    const enteredCode = input.value;
+    const isValid = codes.includes(enteredCode);
 
-    if (!discountactive && valid) {
-      discountactive = true;
-      notif.textContent = `Discount code applied!`;
-    } else if (!discountactive && !valid) {
-      notif.textContent = "Invalid code!";
+    if (!discountActive && isValid) {
+      discountActive = true;
+      notification.textContent = "Discount code applied!";
+    } else if (!discountActive && !isValid) {
+      notification.textContent = "Invalid code!";
     } else {
-      notif.textContent = `Code "${enteredcode}" already active.`;
+      notification.textContent = `Code "${enteredCode}" already active.`;
     }
-    updatetotal();
+    updateTotal();
   });
 }
 
-function inject(catalog) {
+function injectCatalog(items) {
   container.innerHTML = "";
 
-  catalog.forEach((item) => {
+  items.forEach((item) => {
     container.insertAdjacentHTML(
       "beforeend",
       `
@@ -277,12 +277,12 @@ function inject(catalog) {
       `,
     );
   });
-  btn_functions();
+  setupAddButtonListeners();
 }
 
-function filter(category) {
+function filterByCategory(category) {
   document.querySelectorAll(".box").forEach((box) => {
-    let boxCategory = box.getAttribute("data-category");
+    const boxCategory = box.getAttribute("data-category");
     if (boxCategory === category || category === "Reset") {
       box.style.display = "";
     } else {
@@ -291,12 +291,12 @@ function filter(category) {
   });
 }
 
-const f_btns = document.querySelectorAll(".filter");
-f_btns.forEach((btn) => {
+const filterButtons = document.querySelectorAll(".filter");
+filterButtons.forEach((btn) => {
   btn.addEventListener("click", function () {
-    let targetCategory = btn.getAttribute("data-category");
-    filter(targetCategory);
+    const targetCategory = btn.getAttribute("data-category");
+    filterByCategory(targetCategory);
   });
 });
 
-inject(catalog);
+injectCatalog(catalog);
