@@ -118,7 +118,7 @@ body,
   align-items: center;
   flex-direction: column;
   background-color: #16171d;
-  height: 100vh;
+  height: auto;
   padding: 35px;
   margin: 0;
   font-size: 25px;
@@ -131,8 +131,8 @@ body,
   flex-direction: column;
   flex: 1;
   background-color: #0e1115;
-  height: 60vh;
-  width: 100vh;
+  height: auto;
+  width: 125vh;
   margin: 0;
   border-radius: 1rem;
 }
