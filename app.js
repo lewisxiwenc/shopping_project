@@ -286,7 +286,7 @@ if (formButton) {
     } else if (!discountActive && !valid) {
       notification.textContent = "Invalid code!";
     } else {
-      notification.textContent = `Code "${enteredCode}" already active.`;
+      notification.textContent = `25% discount already active.`;
     }
     updateTotal();
   });
