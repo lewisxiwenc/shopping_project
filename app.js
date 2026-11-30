@@ -215,21 +215,10 @@ function btn_functions() {
   btns.forEach((btn) => {
     btn.addEventListener("click", function () {
       AddToCart(cartTable, btn.dataset.item);
-
-      cart_container.innerHTML = "";
-      cartTable.forEach((item) => {
-        cart_container.insertAdjacentHTML(
-          "beforeend",
-          `
-        <div class="cart_item">
-          <p class="text item_info">${item.name} $${item.price} x${item.quantity}</p>
-          <button class="button remove_item" data-item="${item.name}">X</button>
-        </div>`,
-        );
-        r_btn_functions();
-        let total_money = Math.round(total * 100) / 100;
-        totalcount.textContent = `Total: $${total_money}`;
-      });
+      update_cart();
+      r_btn_functions();
+      let total_money = Math.round(total * 100) / 100;
+      totalcount.textContent = `Total: $${total_money}`;
     });
   });
 }
@@ -239,26 +228,29 @@ function r_btn_functions() {
   r_btns.forEach((btn) => {
     btn.addEventListener("click", function () {
       RemoveFromCart(cartTable, btn.dataset.item);
+      update_cart();
+      r_btn_functions();
+      let total_money = Math.round(total * 100) / 100;
+      if (cart_container.innerHTML == "") {
+        totalcount.textContent = `Total: $0`;
+      } else {
+        totalcount.textContent = `Total: $${total_money}`;
+      }
+    });
+  });
+}
 
-      cart_container.innerHTML = "";
-      cartTable.forEach((item) => {
-        cart_container.insertAdjacentHTML(
-          "beforeend",
-          `
+function update_cart() {
+  cart_container.innerHTML = "";
+  cartTable.forEach((item) => {
+    cart_container.insertAdjacentHTML(
+      "beforeend",
+      `
         <div class="cart_item">
           <p class="text item_info">${item.name} $${item.price} x${item.quantity}</p>
           <button class="button remove_item" data-item="${item.name}">X</button>
         </div>`,
-        );
-        r_btn_functions();
-        let total_money = Math.round(total * 100) / 100;
-        if (cart_container.innerHTML == "") {
-          totalcount.textContent = `Total: $0`;
-        } else {
-          totalcount.textContent = `Total: $${total_money}`;
-        }
-      });
-    });
+    );
   });
 }
 
