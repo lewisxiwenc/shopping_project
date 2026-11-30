@@ -87,6 +87,14 @@ body,
 .remove_item:hover {
   background-color: #814003;
 }
+.formbutton {
+  background-color: #f87903;
+  border: 2px solid #c96303;
+  font-size: 15px;
+}
+.formbutton:hover {
+  background-color: #814003;
+}
 .hero {
   background-image:
     linear-gradient(rgba(90, 100, 130, 0.5)), url("project_images/hero_image.jpg");
