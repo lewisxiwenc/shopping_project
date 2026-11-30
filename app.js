@@ -282,7 +282,7 @@ if (formButton) {
 
     if (!discountActive && valid) {
       discountActive = true;
-      notification.textContent = "Discount code applied!";
+      notification.textContent = "25% discount applied!";
     } else if (!discountActive && !valid) {
       notification.textContent = "Invalid code!";
     } else {
