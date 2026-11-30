@@ -147,8 +147,6 @@ const codes = ["ilovepcs", "4060isbad", "thisisapcpartshop"];
 let cartTable = [];
 let total = 0;
 
-let filterTable = [];
-
 function AddToCart(cart, item) {
   const targetItem = catalog.find((i) => i.name === item);
   if (targetItem) {
@@ -178,11 +176,6 @@ function RemoveFromCart(cart, item) {
   }
 
   return cart;
-}
-
-function showTotal() {
-  const num = Math.round(total * 100) / 100;
-  console.log(num);
 }
 
 function printCart(cart) {
@@ -215,7 +208,7 @@ function btn_functions() {
   btns.forEach((btn) => {
     btn.addEventListener("click", function () {
       AddToCart(cartTable, btn.dataset.item);
-      update_cart();
+      inject_cart();
       r_btn_functions();
       let total_money = Math.round(total * 100) / 100;
       totalcount.textContent = `Total: $${total_money}`;
@@ -228,7 +221,7 @@ function r_btn_functions() {
   r_btns.forEach((btn) => {
     btn.addEventListener("click", function () {
       RemoveFromCart(cartTable, btn.dataset.item);
-      update_cart();
+      inject_cart();
       r_btn_functions();
       let total_money = Math.round(total * 100) / 100;
       if (cart_container.innerHTML == "") {
@@ -240,7 +233,7 @@ function r_btn_functions() {
   });
 }
 
-function update_cart() {
+function inject_cart() {
   cart_container.innerHTML = "";
   cartTable.forEach((item) => {
     cart_container.insertAdjacentHTML(
@@ -261,7 +254,7 @@ function inject(catalog) {
     container.insertAdjacentHTML(
       "beforeend",
       `
-    <div class="box">
+    <div class="box" data-category="${item.category}">
       <h2 class="text header">${item.name}</h2>
       <p class="text category">${item.category}</p>
       <p class="text price">$${item.price}</p>
@@ -274,28 +267,22 @@ function inject(catalog) {
   btn_functions();
 }
 
-function filter(table, category) {
-  filterTable = [];
-  for (item of table) {
-    if (item.category == category) {
-      filterTable.push(item);
+function filter(category) {
+  document.querySelectorAll(".box").forEach((box) => {
+    let boxCategory = box.getAttribute("data-category");
+    if (boxCategory === category || category === "Reset") {
+      box.style.display = "";
+    } else {
+      box.style.display = "none";
     }
-  }
-  if (filterTable.length === 0) {
-    console.log("Category not found!");
-  }
+  });
 }
 
 const f_btns = document.querySelectorAll(".filter");
 f_btns.forEach((btn) => {
   btn.addEventListener("click", function () {
-    if (btn.dataset.category == "Reset") {
-      filterTable = [];
-      inject(catalog);
-    } else {
-      filter(catalog, btn.dataset.category);
-      inject(filterTable);
-    }
+    let targetCategory = btn.getAttribute("data-category");
+    filter(targetCategory);
   });
 });
 
