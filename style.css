@@ -36,7 +36,7 @@ body,
   font-family: Helvetica;
   padding: 10px;
 }
-#image {
+.imagebox {
   height: 190px;
   width: auto;
   padding: 5px;

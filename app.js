@@ -142,94 +142,116 @@ const catalog = [
 const container = document.querySelector(".container");
 const cart_container = document.querySelector(".cartbox");
 const totalcount = document.querySelector("#money");
+const formbtn = document.querySelector(".formbutton");
+
 const codes = ["ilovepcs", "4060isbad", "thisisapcpartshop"];
+const DISCOUNT_MULTIPLIER = 0.75;
 
 let cartTable = [];
-let total = 0;
+let discountactive = false;
 
 function AddToCart(cart, item) {
   const targetItem = catalog.find((i) => i.name === item);
-  if (targetItem) {
-    const cartItem = cart.find((i) => i.name === item);
-    if (cartItem) {
-      cartItem.quantity++;
-    } else {
-      cart.push({ ...targetItem, quantity: 1 });
-    }
-    total += targetItem.price;
+  if (!targetItem) return "Item not found.";
+
+  const cartItem = cart.find((i) => i.name === item);
+  if (cartItem) {
+    cartItem.quantity++;
   } else {
-    return "Item not found.";
+    cart.push({ ...targetItem, quantity: 1 });
   }
+
+  updatecart();
   return cart;
 }
 
 function RemoveFromCart(cart, item) {
   const index = cart.findIndex((cartItem) => cartItem.name === item);
-  if (index === -1) {
-    return "Item not found.";
-  }
+  if (index === -1) return "Item not found.";
+
   const cartItem = cart[index];
   cartItem.quantity--;
-  total -= cartItem.price;
   if (cartItem.quantity === 0) {
     cart.splice(index, 1);
   }
 
+  updatecart();
   return cart;
 }
 
-function printCart(cart) {
-  let nameCart = [];
-  for (item of cart) {
-    nameCart.push(item.name + " x" + item.quantity);
+function updatetotal() {
+  if (cartTable.length === 0) {
+    totalcount.textContent = "Total: $0";
+    return;
   }
-  console.log(nameCart);
+
+  const subtotal = cartTable.reduce((sum, item) => sum + item.price * item.quantity, 0);
+ 
+  let finalamount;
+  if (discountactive) {
+    finalamount = subtotal * DISCOUNT_MULTIPLIER;
+  } else {
+    finalamount = subtotal;
+  }
+
+  const rounded = Math.round(finalamount * 100) / 100;
+  totalcount.textContent = `Total: $${rounded}`;
 }
 
-let discountApplied = false;
-function discountCodes(code) {
-  const foundCode = codes.find((i) => i === code);
-  if (foundCode) {
-    if (discountApplied == false) {
-      discountApplied = true;
-      total *= 0.75;
-      console.log("Code applied!");
-    } else {
-      console.log("Code already applied!");
-    }
-  } else {
-    console.log("Invalid Code");
-  }
-  return total;
+function updatecart() {
+  cart_container.innerHTML = "";
+
+  cartTable.forEach((item) => {
+    cart_container.insertAdjacentHTML(
+      "beforeend",
+      `
+        <div class="cart_item">
+          <p class="text item_info">${item.name} $${item.price} x${item.quantity}</p>
+          <button class="button remove_item" data-item="${item.name}">X</button>
+        </div>`,
+    );
+  });
+
+  r_btn_functions();
+  updatetotal();
 }
 
 function btn_functions() {
-  let btns = document.querySelectorAll(".add_to_cart");
+  const btns = document.querySelectorAll(".add_to_cart");
   btns.forEach((btn) => {
     btn.addEventListener("click", function () {
       AddToCart(cartTable, btn.dataset.item);
-      inject_cart();
-      r_btn_functions();
-      let total_money = Math.round(total * 100) / 100;
-      totalcount.textContent = `Total: $${total_money}`;
     });
   });
 }
 
 function r_btn_functions() {
-  let r_btns = document.querySelectorAll(".remove_item");
+  const r_btns = document.querySelectorAll(".remove_item");
   r_btns.forEach((btn) => {
     btn.addEventListener("click", function () {
       RemoveFromCart(cartTable, btn.dataset.item);
-      inject_cart();
-      r_btn_functions();
-      let total_money = Math.round(total * 100) / 100;
-      if (cart_container.innerHTML == "") {
-        totalcount.textContent = `Total: $0`;
-      } else {
-        totalcount.textContent = `Total: $${total_money}`;
-      }
     });
+  });
+}
+
+if (formbtn) {
+  formbtn.addEventListener("click", function (event) {
+    event.preventDefault();
+    const input = document.querySelector("#coupon");
+    if (!input) return;
+
+    const enteredCode = input.value
+    const valid = codes.includes(enteredCode);
+
+    if (valid) {
+      discountactive = true;
+      console.log("Code applied!");
+    } else {
+      discountactive = false;
+      console.log("Invalid code");
+    }
+
+    updatetotal();
   });
 }
 
@@ -258,7 +280,7 @@ function inject(catalog) {
       <h2 class="text header">${item.name}</h2>
       <p class="text category">${item.category}</p>
       <p class="text price">$${item.price}</p>
-      <img id="image" src=${item.image} />
+      <img class="imagebox" src=${item.image} />
       <button class="button add_to_cart" data-item="${item.name}">Add to Cart</button>
     </div>
     `,
