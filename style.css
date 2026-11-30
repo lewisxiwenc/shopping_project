@@ -87,9 +87,18 @@ body,
 .remove_item:hover {
   background-color: #814003;
 }
+.formbutton {
+  background-color: #f87903;
+  border: 2px solid #c96303;
+  font-size: 15px;
+}
+.formbutton:hover {
+  background-color: #814003;
+}
 .hero {
   background-image:
-    linear-gradient(rgba(90, 100, 130, 0.5)), url("project_images/hero_image.jpg");
+    linear-gradient(rgba(90, 100, 130, 0.5)),
+    url("project_images/hero_image.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -118,7 +127,7 @@ body,
   align-items: center;
   flex-direction: column;
   background-color: #16171d;
-  height: 100vh;
+  height: auto;
   padding: 35px;
   margin: 0;
   font-size: 25px;
@@ -131,8 +140,8 @@ body,
   flex-direction: column;
   flex: 1;
   background-color: #0e1115;
-  height: 60vh;
-  width: 100vh;
+  height: auto;
+  width: 125vh;
   margin: 0;
   border-radius: 1rem;
 }

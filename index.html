@@ -1,36 +1,38 @@
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PCPartShop</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<body>
+  <body>
     <section class="hero">
-        <div class="content">
-            <h1 class="text">PCPartShop</h1>
-            <h2 class="text">Shop PC Parts</h2>
-        </div>
+      <div class="content">
+        <h1 class="text">PCPartShop</h1>
+        <h2 class="text">Shop PC Parts</h2>
+      </div>
     </section>
     <div class="filtercontainer">
-        <h2 class="text" id="filterheader">Filters</h2>
-        <button class="button filter" data-category="Reset">All</button>
-        <button class="button filter" data-category="Ram">Ram</button>
-        <button class="button filter" data-category="GPU">GPU</button>
-        <button class="button filter" data-category="CPU">CPU</button>
-        <button class="button filter" data-category="Motherboard">Motherboards</button>
+      <h2 class="text" id="filterheader">Filters</h2>
+      <button class="button filter" data-category="Reset">All</button>
+      <button class="button filter" data-category="Ram">Ram</button>
+      <button class="button filter" data-category="GPU">GPU</button>
+      <button class="button filter" data-category="CPU">CPU</button>
+      <button class="button filter" data-category="Motherboard">Motherboards</button>
     </div>
     <div class="container"></div>
     <section class="cartcontainer">
-        <h2 class="text cartheader">Cart</h2>
-        <div class="cartbox">
-        </div>
-        <p class="text" id="money">Total: $0</p>
-        <button class="button" id="checkout">Checkout</button>
+      <h2 class="text cartheader">Cart</h2>
+      <div class="cartbox"></div>
+      <p class="text" id="money">Total: $0</p>
+      <button class="button" id="checkout">Checkout</button>
+      <form action="">
+        <label for="coupon" class="text">Coupon Code</label>
+        <input type="text" name="coupon" id="coupon" />
+        <button class="button formbutton" type="submit">Submit Code</button>
+      </form>
     </section>
     <script src="app.js"></script>
-</body>
-
+  </body>
 </html>
