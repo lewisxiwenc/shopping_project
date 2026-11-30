@@ -244,12 +244,12 @@ if (formButton) {
   formButton.addEventListener("click", function () {
     const input = document.querySelector("#coupon");
     const enteredCode = input.value;
-    const isValid = codes.includes(enteredCode);
+    const valid = codes.includes(enteredCode);
 
-    if (!discountActive && isValid) {
+    if (!discountActive && valid) {
       discountActive = true;
       notification.textContent = "Discount code applied!";
-    } else if (!discountActive && !isValid) {
+    } else if (!discountActive && !valid) {
       notification.textContent = "Invalid code!";
     } else {
       notification.textContent = `Code "${enteredCode}" already active.`;
