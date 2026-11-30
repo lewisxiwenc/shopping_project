@@ -20,15 +20,14 @@ body,
 }
 .box {
   background-color: #2a2e41;
-  padding: 10px;
-  margin: 1;
+  padding: 0;
+  margin: 1px;
   width: 350px;
   height: 450px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: space-around;
   border-radius: 1rem;
+  overflow: hidden;
   text-align: center;
 }
 .text {
@@ -37,9 +36,28 @@ body,
   padding: 10px;
 }
 .imagebox {
-  height: 190px;
-  width: auto;
-  padding: 5px;
+  flex: 0 0 50%;
+  width: 100%;
+  height: 50%;
+  object-fit: cover;
+  padding: 0;
+  display: block;
+}
+.boxcontent {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.boxcontent .text {
+  margin: 0;
+  padding: 5px 0;
+}
+.boxcontent .add_to_cart {
+  margin: 8px 0 0 0;
+  margin-top: auto;
 }
 .button {
   padding: 0 1rem;
@@ -48,11 +66,11 @@ body,
   transition: all 0.1s;
   border-radius: 0.5rem;
   font-size: 1.5rem;
+  border: none;
 }
 .add_to_cart {
   height: 3rem;
   background-color: #f87903;
-  border: 2px solid #c96303;
   margin: 1rem;
   margin-top: auto;
 }
@@ -63,7 +81,6 @@ body,
   height: 3rem;
   width: 190px;
   background-color: #f87903;
-  border: 2px solid #c96303;
   margin: 1rem;
   margin-top: auto;
 }
@@ -73,7 +90,6 @@ body,
 #checkout {
   height: 3rem;
   background-color: #f87903;
-  border: 2px solid #c96303;
   margin: 1rem;
   margin-top: auto;
 }
@@ -81,24 +97,23 @@ body,
   background-color: #814003;
 }
 .remove_item {
-  background-color: #f87903;
-  border: 2px solid #c96303;
+  transition: all 0.1s;
+  background-color: #f80303;
 }
 .remove_item:hover {
-  background-color: #814003;
+  background-color: #810303;
 }
 .formbutton {
   background-color: #f87903;
-  border: 2px solid #c96303;
   font-size: 15px;
+  padding: 5px;
+  margin-top: 10px;
 }
 .formbutton:hover {
   background-color: #814003;
 }
 .hero {
-  background-image:
-    linear-gradient(rgba(90, 100, 130, 0.5)),
-    url("project_images/hero_image.jpg");
+  background-image: linear-gradient(rgba(90, 100, 130, 0.5)), url("project_images/hero_image.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -150,4 +165,19 @@ body,
   flex-wrap: wrap;
   align-items: center;
   flex-direction: row;
+}
+.form {
+  font-size: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-direction: column;
+}
+#coupon {
+  font-size: 15px;
+  padding: 5px;
+  border-radius: 0.35rem;
+  border: none;
+  color: #ffffff;
+  background-color: #2f3e52;
 }

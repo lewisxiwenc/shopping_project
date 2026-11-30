@@ -185,8 +185,12 @@ function updatetotal() {
     return;
   }
 
-  const subtotal = cartTable.reduce((sum, item) => sum + item.price * item.quantity, 0);
- 
+  let subtotal = 0;
+
+  cartTable.forEach((item) => {
+    subtotal += item.price * item.quantity;
+  });
+
   let finalamount;
   if (discountactive) {
     finalamount = subtotal * DISCOUNT_MULTIPLIER;
@@ -235,37 +239,22 @@ function r_btn_functions() {
 }
 
 if (formbtn) {
-  formbtn.addEventListener("click", function (event) {
-    event.preventDefault();
+  const notif = document.querySelector(".notif");
+
+  formbtn.addEventListener("click", function () {
     const input = document.querySelector("#coupon");
-    if (!input) return;
+    const enteredcode = input.value;
+    const valid = codes.includes(enteredcode);
 
-    const enteredCode = input.value
-    const valid = codes.includes(enteredCode);
-
-    if (valid) {
+    if (!discountactive && valid) {
       discountactive = true;
-      console.log("Code applied!");
+      if (notif) notif.textContent = `Discount code applied!`;
+    } else if (!discountactive && !valid) {
+      if (notif) notif.textContent = "Invalid code!";
     } else {
-      discountactive = false;
-      console.log("Invalid code");
+      if (notif) notif.textContent = `Code "${enteredcode}" already active.`;
     }
-
     updatetotal();
-  });
-}
-
-function inject_cart() {
-  cart_container.innerHTML = "";
-  cartTable.forEach((item) => {
-    cart_container.insertAdjacentHTML(
-      "beforeend",
-      `
-        <div class="cart_item">
-          <p class="text item_info">${item.name} $${item.price} x${item.quantity}</p>
-          <button class="button remove_item" data-item="${item.name}">X</button>
-        </div>`,
-    );
   });
 }
 
@@ -276,14 +265,16 @@ function inject(catalog) {
     container.insertAdjacentHTML(
       "beforeend",
       `
-    <div class="box" data-category="${item.category}">
-      <h2 class="text header">${item.name}</h2>
-      <p class="text category">${item.category}</p>
-      <p class="text price">$${item.price}</p>
-      <img class="imagebox" src=${item.image} />
-      <button class="button add_to_cart" data-item="${item.name}">Add to Cart</button>
-    </div>
-    `,
+      <div class="box" data-category="${item.category}">
+        <img class="imagebox" src="${item.image}" alt="${item.name}" />
+        <div class="boxcontent">
+          <h2 class="text header">${item.name}</h2>
+          <p class="text category">${item.category}</p>
+          <p class="text price">$${item.price}</p>
+          <button class="button add_to_cart" data-item="${item.name}">Add to Cart</button>
+        </div>
+      </div>
+      `,
     );
   });
   btn_functions();
