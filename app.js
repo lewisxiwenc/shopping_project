@@ -167,7 +167,7 @@ const cartContainer = document.querySelector(".cartbox");
 const totalCount = document.querySelector("#money");
 const formButton = document.querySelector(".formbutton");
 
-const codes = ["ilovepcs", "4060isbad", "thisisapcpartshop"];
+const codes = ["ilovepcs", "4060underrated", "thisisapcpartshop"];
 const discountPercentage = 0.75;
 
 let cartTable = [];
