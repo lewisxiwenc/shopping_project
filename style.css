@@ -22,7 +22,7 @@ body,
   background-color: #2a2e41;
   padding: 0;
   margin: 1px;
-  width: 350px;
+  width: 400px;
   height: 450px;
   display: flex;
   flex-direction: column;
@@ -48,16 +48,25 @@ body,
   padding: 16px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
 }
+.boxcontent .header {
+  font-family: Helvetica;
+  font-size: 15px;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
 .boxcontent .text {
-  margin: 0;
+  font-size: 15px;
+  margin: 5px 0;
   padding: 3px 0;
 }
-.boxcontent .add_to_cart {
-  margin: 8px 0 0 0;
+.boxcontent .buttondiv {
   margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .button {
   padding: 0 1rem;
@@ -69,9 +78,10 @@ body,
   border: none;
 }
 .add_to_cart {
-  height: 3rem;
+  height: 2rem;
+  width: 10rem;
   background-color: #f87903;
-  margin: 1rem;
+  margin: 0px;
   margin-top: auto;
 }
 .add_to_cart:hover {
@@ -113,7 +123,8 @@ body,
   background-color: #814003;
 }
 .hero {
-  background-image: linear-gradient(rgba(90, 100, 130, 0.5)), url("project_images/hero_image.jpg");
+  background-image:
+    linear-gradient(rgba(90, 100, 130, 0.5)), url("project_images/hero_image.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

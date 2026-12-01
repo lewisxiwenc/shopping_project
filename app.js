@@ -154,7 +154,7 @@ const catalog = [
     quantity: 5,
   },
   {
-    name: "ASUS Prime H610M-A D4-CSM Desktop Motherboard",
+    name: "ASUS Prime H610M-A D4-CSM Motherboard",
     category: "Motherboard",
     price: 126.99,
     image: "project_images/h610m-a.jpg",
@@ -319,11 +319,13 @@ function injectCatalog(items) {
       <div class="box" data-category="${item.category}" data-name="${item.name}">
         <img class="imagebox" src="${item.image}" alt="${item.name}" />
         <div class="boxcontent">
-          <h2 class="text header">${item.name}</h2>
+          <h2 class="header">${item.name}</h2>
           <p class="text category">${item.category}</p>
-          <p class="text price">$${item.price}</p>
           <p class="text quantity">Quantity: ${item.quantity}</p>
-          <button class="button add_to_cart" data-item="${item.name}" ${item.quantity <= 0 ? "disabled" : ""}>Add to Cart</button>
+          <div class="buttondiv">
+            <p class="text price">$${item.price}</p>
+            <button class="button add_to_cart" data-item="${item.name}" ${item.quantity <= 0 ? "disabled" : ""}>Add to Cart</button>
+          </div>
         </div>
       </div>
       `,
