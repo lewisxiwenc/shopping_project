@@ -173,6 +173,23 @@ const discountPercentage = 0.75;
 let cartTable = [];
 let discountActive = false;
 
+function updateProductQuantity(itemName, newQuantity) {
+  const boxes = container.querySelectorAll(".box");
+  for (const box of boxes) {
+    if (box.dataset.name === itemName) {
+      const qtyText = box.querySelector(".quantity");
+      if (qtyText) {
+        qtyText.textContent = `Quantity: ${newQuantity}`;
+      }
+      const addBtn = box.querySelector(".add_to_cart");
+      if (addBtn) {
+        addBtn.disabled = newQuantity <= 0;
+      }
+      break;
+    }
+  }
+}
+
 function addToCart(cart, item) {
   const targetItem = catalog.find((i) => i.name === item);
   if (!targetItem) return "Item not found.";
@@ -187,7 +204,7 @@ function addToCart(cart, item) {
     cart.push({ ...targetItem, quantity: 1 });
   }
 
-  injectCatalog(catalog);
+  updateProductQuantity(targetItem.name, targetItem.quantity);
   updateCart();
   return cart;
 }
@@ -208,7 +225,9 @@ function removeFromCart(cart, item) {
     cart.splice(index, 1);
   }
 
-  injectCatalog(catalog);
+  if (targetItem) {
+    updateProductQuantity(targetItem.name, targetItem.quantity);
+  }
   updateCart();
   return cart;
 }
@@ -299,14 +318,14 @@ function injectCatalog(items) {
     container.insertAdjacentHTML(
       "beforeend",
       `
-      <div class="box" data-category="${item.category}">
+      <div class="box" data-category="${item.category}" data-name="${item.name}">
         <img class="imagebox" src="${item.image}" alt="${item.name}" />
         <div class="boxcontent">
           <h2 class="text header">${item.name}</h2>
           <p class="text category">${item.category}</p>
           <p class="text price">$${item.price}</p>
           <p class="text quantity">Quantity: ${item.quantity}</p>
-          <button class="button add_to_cart" data-item="${item.name}">Add to Cart</button>
+          <button class="button add_to_cart" data-item="${item.name}" ${item.quantity <= 0 ? "disabled" : ""}>Add to Cart</button>
         </div>
       </div>
       `,
@@ -315,7 +334,7 @@ function injectCatalog(items) {
   buttonFunctions();
 }
 
-function filterByCategory(category) {
+function filter(category) {
   document.querySelectorAll(".box").forEach((box) => {
     const boxCategory = box.getAttribute("data-category");
     if (boxCategory === category || category === "Reset") {
@@ -330,7 +349,7 @@ const filterButtons = document.querySelectorAll(".filter");
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", function () {
     const targetCategory = btn.getAttribute("data-category");
-    filterByCategory(targetCategory);
+    filter(targetCategory);
   });
 });
 
