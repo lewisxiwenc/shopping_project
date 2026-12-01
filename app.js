@@ -291,25 +291,23 @@ function removeButtonFunctions() {
   });
 }
 
-if (formButton) {
-  const notification = document.querySelector(".notif");
+const notification = document.querySelector(".notif");
 
-  formButton.addEventListener("click", function () {
-    const input = document.querySelector("#coupon");
-    const enteredCode = input.value;
-    const valid = codes.includes(enteredCode);
+formButton.addEventListener("click", function () {
+  const input = document.querySelector("#coupon");
+  const enteredCode = input.value;
+  const valid = codes.includes(enteredCode);
 
-    if (!discountActive && valid) {
-      discountActive = true;
-      notification.textContent = "25% discount applied!";
-    } else if (!discountActive && !valid) {
-      notification.textContent = "Invalid code!";
-    } else {
-      notification.textContent = `25% discount already active.`;
-    }
-    updateTotal();
-  });
-}
+  if (!discountActive && valid) {
+    discountActive = true;
+    notification.textContent = "25% discount applied!";
+  } else if (!discountActive && !valid) {
+    notification.textContent = "Invalid code!";
+  } else {
+    notification.textContent = `25% discount already active.`;
+  }
+  updateTotal();
+});
 
 function injectCatalog(items) {
   container.innerHTML = "";
