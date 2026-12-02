@@ -165,7 +165,6 @@ const catalog = [
 const container = document.querySelector(".container");
 const cartContainer = document.querySelector(".cartbox");
 const totalCount = document.querySelector("#money");
-const formButton = document.querySelector(".formbutton");
 
 const codes = ["ilovepcs", "4060isunderrated", "thisisapcpartshop"];
 const discountPercentage = 0.75;
@@ -294,11 +293,12 @@ function removeButtonFunctions() {
 }
 
 const notification = document.querySelector(".notif");
+const couponForm = document.querySelector(".form");
 
-formButton.addEventListener("submit", function (event) {
+couponForm.addEventListener("submit", function (event) {
   event.preventDefault();
   const input = document.querySelector("#coupon");
-  const enteredCode = input.value;
+  const enteredCode = input.value.trim().toLowerCase();
   const valid = codes.includes(enteredCode);
 
   if (!discountActive && valid) {
@@ -307,7 +307,7 @@ formButton.addEventListener("submit", function (event) {
   } else if (!discountActive && !valid) {
     notification.textContent = "Invalid code!";
   } else {
-    notification.textContent = `25% discount already active.`;
+    notification.textContent = "25% discount already active.";
   }
   updateTotal();
 });
