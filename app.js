@@ -295,7 +295,8 @@ function removeButtonFunctions() {
 
 const notification = document.querySelector(".notif");
 
-formButton.addEventListener("click", function () {
+formButton.addEventListener("submit", function (event) {
+  event.preventDefault();
   const input = document.querySelector("#coupon");
   const enteredCode = input.value;
   const valid = codes.includes(enteredCode);
