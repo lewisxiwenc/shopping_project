@@ -257,7 +257,6 @@ function updateTotal() {
 
 function updateCart() {
   cartContainer.innerHTML = "";
-
   cartTable.forEach((item) => {
     cartContainer.insertAdjacentHTML(
       "beforeend",
@@ -311,7 +310,6 @@ formButton.addEventListener("click", function () {
 
 function injectCatalog(items) {
   container.innerHTML = "";
-
   items.forEach((item) => {
     container.insertAdjacentHTML(
       "beforeend",
