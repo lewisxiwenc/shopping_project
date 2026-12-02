@@ -167,7 +167,7 @@ const cartContainer = document.querySelector(".cartbox");
 const totalCount = document.querySelector("#money");
 const formButton = document.querySelector(".formbutton");
 
-const codes = ["ilovepcs", "4060underrated", "thisisapcpartshop"];
+const codes = ["ilovepcs", "4060isunderrated", "thisisapcpartshop"];
 const discountPercentage = 0.75;
 
 let cartTable = [];
@@ -192,10 +192,11 @@ function updateProductQuantity(itemName, newQuantity) {
 
 function addToCart(cart, item) {
   const targetItem = catalog.find((i) => i.name === item);
-  if (!targetItem) return "Item not found.";
-  if (targetItem.quantity <= 0) return "Out of stock.";
-
-  targetItem.quantity--;
+  if (targetItem) {
+    targetItem.quantity--;
+  } else {
+    console.log("item not found");
+  }
 
   const cartItem = cart.find((i) => i.name === item);
   if (cartItem) {
@@ -211,7 +212,9 @@ function addToCart(cart, item) {
 
 function removeFromCart(cart, item) {
   const index = cart.findIndex((cartItem) => cartItem.name === item);
-  if (index === -1) return "Item not found.";
+  if (index === -1) {
+    console.log("item not found");
+  }
 
   const targetItem = catalog.find((i) => i.name === item);
   const cartItem = cart[index];
